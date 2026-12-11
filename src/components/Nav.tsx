@@ -36,8 +36,8 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background,border-color,backdrop-filter] duration-500 ${
-        scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ${
+        scrolled || open ? "border-b border-line bg-bg" : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-[72px] w-[min(100%-48px,1280px)] items-center justify-between sm:w-[min(100%-96px,1280px)]">
