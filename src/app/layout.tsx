@@ -25,7 +25,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0d12" };
+// "cover": the page reaches under the iPhone status bar, so the fixed nav can cover that strip too (Nav pads it by the safe area)
+export const viewport: Viewport = { themeColor: "#0b0d12", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -7,7 +7,9 @@ import Lenis from "lenis";
 export default function SmoothScroll() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -72 } });
+    // anchors land just under the fixed nav, whose height grows by the iPhone status bar (safe area)
+    const navH = document.querySelector("header")?.getBoundingClientRect().height || 72;
+    const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -navH } });
     let id = 0;
     const raf = (t: number) => {
       lenis.raf(t);

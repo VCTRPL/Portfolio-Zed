@@ -36,7 +36,7 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background,border-color,backdrop-filter] duration-500 ${
         scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
@@ -79,7 +79,7 @@ export default function Nav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-x-0 top-[72px] h-[calc(100svh-72px)] bg-bg px-6 pt-6 md:hidden"
+            className="fixed inset-x-0 top-[calc(72px_+_env(safe-area-inset-top))] h-[calc(100svh_-_72px_-_env(safe-area-inset-top))] bg-bg px-6 pt-6 md:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col">
               {[...links, { href: "#contact", label: "Contact" }].map((l, i) => (

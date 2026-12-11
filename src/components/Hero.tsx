@@ -47,7 +47,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 lg:pb-10"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-[calc(7rem_+_env(safe-area-inset-top))] lg:pb-10"
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== "mouse") return;
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
