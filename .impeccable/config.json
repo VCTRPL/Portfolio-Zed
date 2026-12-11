@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-11T01:15:39.754Z",
+        "reason": "Claude's call: the user asked for flashy 21st.dev-style effects; the shimmer is limited to one accent word per heading in the brand orange"
+      }
+    ]
+  }
+}
