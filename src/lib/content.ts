@@ -4,7 +4,7 @@ export const profile = {
   name: "Victor Paula",
   brand: "zed",
   role: "Web designer & developer",
-  base: "Minas Gerais, Brazil",
+  base: "Betim, Brazil",
   email: "victorrsdp@gmail.com",
   whatsapp: "https://wa.me/5531997777135",
   whatsappLabel: "+55 31 99777-7135",
