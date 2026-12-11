@@ -43,9 +43,12 @@ body {
 }
 .skip-link:focus { top: 12px; }
 
-/* Grain over the whole page, very light */
+/* Grain over the whole page, very light. It scrolls with the page and sits under the nav: a fixed
+   layer over the nav was the topmost bar at the top of the screen, and iOS Safari took that
+   see-through layer, not the nav, as the bar behind the status bar, so the page showed there */
+.grain { position: relative; }
 .grain::after {
-  content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: 0.035;
+  content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0.035;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
