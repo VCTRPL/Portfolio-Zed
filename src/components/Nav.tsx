@@ -21,27 +21,15 @@ export function Logo() {
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  // before: a strip above the bar in its own colour. iOS Safari draws the page behind the status bar,
-  // above where a fixed top:0 element starts, so the strip covers that band once the bar goes solid.
+  // solid from the first paint, never changing: iOS Safari colours the status bar band from a fixed,
+  // opaque bar at the top, and a bar that starts transparent was left out of it
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[120px] before:bg-inherit before:content-[''] ${
-        scrolled || open ? "border-b border-line bg-bg" : "border-b border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-[72px] w-[min(100%-48px,1280px)] items-center justify-between sm:w-[min(100%-96px,1280px)]">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-line bg-bg-2/60 p-1 backdrop-blur md:flex">
