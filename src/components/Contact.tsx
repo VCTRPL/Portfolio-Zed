@@ -7,9 +7,11 @@ import { profile } from "@/lib/content";
 import { BlurWords, Spotlight } from "./ui/effects";
 import { TechIcon } from "./ui/TechIcon";
 
-const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+// EmailJS IDs are public by design (they ship in the page's JavaScript either way).
+// Env vars override them; lock the account to your domain under EmailJS > Account > Security.
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_qjpp6jl";
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_7v6iisu";
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "i4V6GJG9QYszUtmyQ";
 
 type Fields = { name: string; email: string; business: string; message: string };
 const empty: Fields = { name: "", email: "", business: "", message: "" };

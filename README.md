@@ -21,15 +21,7 @@ Open http://localhost:3000.
 
 ## Contact form
 
-Copy `.env.example` to `.env.local` and fill in the three EmailJS values:
-
-```
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
-```
-
-On Vercel, add the same three variables in the project settings.
+The form sends through EmailJS (service `service_qjpp6jl`, template `template_7v6iisu`), delivered to the Gmail account connected in EmailJS. The IDs are set in `src/components/Contact.tsx`; to use another account, set the three `NEXT_PUBLIC_EMAILJS_*` variables from `.env.example`.
 
 ## Editing content
 
